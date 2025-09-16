@@ -1,0 +1,265 @@
+/*reset default margin & padding, removed decorations from list elements, set font colour to white*/
+*{
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+    color: rgb(255, 255, 255);
+    font-family: sans-serif;}
+
+/*remove decorations from links (by default links are underlined, blue font colour and visited links are darker colour)*/
+a:link, a:visited {text-decoration: none; }
+
+/*set background image and divide the page into grid areas*/
+body{
+    background-image: url("chalkboard.png");
+    display: grid;
+    grid-template-columns: 100vw;
+    grid-template-rows: 15vh 80vh 5vh;
+    grid-template-areas: 
+    "nav"
+    "main"
+    "footer"
+}
+
+/*assigned nav into grid area nav, positioning the nav at the top left corner of the screen*/
+nav{
+    grid-area: nav;
+    top: 0%;
+    left: 0%;
+    text-align: center;
+}
+
+/*making sure that the unordered list elements are to the right side of logo and title*/
+nav ul{float: right;}
+
+/*making sure the logo doesn't extend into the 'main' grid area and to indent the logo a bit from the left side of the screen*/
+.logo{
+    position: relative;
+    max-height: 12vh;
+    left: 2vw;
+    margin-top: 1vh;
+    float: left;
+}
+
+/*styling the 'li' list elements in the nav bar, making sure that they are all 4vh below the top of the screen, that they are aligned from the left to the right, specified their width and height as well as the font size, centered text within their container*/
+nav ul li{
+    margin-top: 4vh;
+    float: left;
+    display: block;
+    width: 10vw;
+    height: 75px;
+    font-size: 30px;
+    text-align: center;
+}
+
+/*added the "first" class to the first 'li' element in the nav bar to use as title ("Premier Tuition"), set to the top left of the screen after the logo, positioned relative to other elements*/
+.first{
+    position: relative;
+    right: 25vw;
+    width: 15vw;
+}
+
+/*added the active class to the pages that the visitors currently have open, this will underline the currently visited page in the nav menu*/
+.active{border-bottom: 5px solid rgba(16, 125, 122, 1);}
+
+/*assigning the main element to the main grid area*/
+main{grid-area: main;}
+
+/*positioning the footer to always be fixed to the bottom of the screen, assigning the footer element to the footer grid area, setting background image and width, assigning the position of the text to the center and assigning the font size*/
+footer{
+    position: fixed;
+    grid-area: footer;
+    background-image: url(footer.png);
+    width: 100vw;
+    font-size: 20px;
+    bottom: 0%;
+}
+
+/*aligning the social media buttons from left to right, indented from the left side of the screen*/
+.footerimgs{float: left; left: 2vw;}
+
+/*styling the social media buttons and making sure they fit inside the footer*/
+.contactlogo{max-height: 4vh; margin-top: 0.5vh; margin-left: 1vw;}
+
+/*styling the text inside footer to make sure it is in the middle of the footer as couldn't center it with just text-align due to footer being set to 100vw*/
+.footertext{text-align: center; padding-right: 5vw; margin-top: 1vh; max-height: 4vh;}
+
+/*selecting the main area of the homepage by id, dividing it into grid columns and rows, defining the grid area template where will the whitespace and content be*/
+#homepagemain{
+    display: grid;
+    grid-template-columns: 15vw 40vw 40vw 5vw;
+    grid-template-rows: 20vh 5vh 55vh;
+    grid-template-areas: 
+    ". teacher header ."
+    ". teacher paragraph ."
+    ". teacher button .";
+}
+
+/*aligning, resizing and styling the teacher image using a class selector*/
+.teacher{grid-area: teacher; max-width: 30vw; align-self: end;}
+
+/*positioning the header into the header grid area, positioning the text on the bottom side of the grid area and changing font size*/
+#homepagemain h1{
+    grid-area: header;
+    align-self: end;
+    font-size: 50px;
+}
+
+/*positioning the paragraph element from the homepage into the paragraph grid area, changing font size*/
+#homepagemain p{grid-area: paragraph; font-size: 25px;}
+
+/*all elements with the "button" class have the same colour, font size, centered text and padding*/
+.button {
+    background-color: rgba(0, 200, 128, 1);
+    font-size: 32px;
+    text-align: center;
+    padding: 0.5em;
+    border-radius: 10px;
+}
+
+/*positioning the button element on the homepage into the button grid area*/
+#homepagemain .indexbutton{
+    grid-area: button;
+    align-self: center;
+    max-width: 10vw;
+    max-height: 10vh;
+}
+
+/*grid template for the courses page 60% content in the middle and 40% whitespace*/
+#coursesmain{
+    display: grid;
+    grid-template-columns: 20vw 40vw 20vw 20vw;
+    grid-template-rows: 20vh 10vh 5vh 20vh 5vh 20vh;
+    grid-template-areas: 
+    ". img img ."
+    ". h1 . ."
+    ". h2 . ."
+    ". p1 button1 ."
+    ". h3 . ."
+    ". p2 button2 .";
+}
+
+/*aligning the image on the courses page, setting max height to make sure it stays within the grid area, aligning the image to the center of the grid area*/
+#coursesmain img{
+    grid-area: img;
+    max-height: 20vh;
+    max-width: 70vw;
+    justify-self: center;
+}
+
+/*assigning the contents of the courses page into their designated grid areas*/
+#coursesmain h1{grid-area: h1;}
+#coursesmain h2{grid-area: h2;}
+#coursesmain p1{grid-area: p1;}
+#shortcourse{grid-area: h3;}
+#coursesmain p2{grid-area: p2;}
+
+/*assigning the buttons into their grid areas and styling them*/
+#button1{grid-area: button1; max-width: 10vw; max-height: 5vh;}
+#button2{grid-area: button2; max-width: 10vw; max-height: 5vh;}
+
+/*assigning the contents of the about us page into their designated grid areas*/
+#aboutusmain{text-align: center;}
+
+/*resizing the image inside the main element of the about us web page, to make sure that the image is never wider than 30% of the width of the browser and never taller than 30% of the height of the browser*/
+#aboutusmain > img{max-width: 30vw; max-height: 30vh;}
+
+/*on the "about us" webpage's main area every html element will have a gap of 5vh from the top*/
+#aboutusmain *{margin-top: 5vh;}
+
+/*setting the font size of paragraph html elements on the about us page using an ID selector*/
+#aboutusmain p{font-size: 1.5em;}
+
+/*using a class selector, dividing the main into grid columns and rows to fit a form*/
+.mainwithform{
+    display: grid;
+    grid-template-columns: 20vw 60vw 20vw;
+    grid-template-rows: auto;
+    grid-template-areas: 
+    ". content .";
+}
+
+/*using a class selector styling the contact form, further dividing the content area of the previous grid section to fit the labels and input elements, making sure the elements will be in the center of each grid area*/
+.form{
+    margin: 1em;
+    grid-area: content;
+    background: #369975;
+    border-radius: 50px;
+    text-align: center;
+    display: grid;
+    grid-template-columns: 10% 40% 40% 10%;
+    grid-template-rows: 15% 14% 14% 14% 14% 14% 15%;
+    grid-template-areas: 
+    ". h1 h1 ."
+    ". label1 input1 ."
+    ". label2 input2 ."
+    ". label3 input3 ."
+    ". label4 input4 ."
+    ". label5 input5 ."
+    ". send send .";
+    justify-items: center;
+}
+
+/*styling the forms, making sure they are in the correct grid area*/
+.form > h1, .loginform > h1{
+    grid-area: h1;
+    margin-top: 1em;
+    margin-bottom: 1em;}
+
+/*assigning the correct labels and input elements to their grid areas using an id selector*/
+#label1{grid-area: label1;}
+#label2{grid-area: label2;}
+#label3{grid-area: label3;}
+#label4{grid-area: label4;}
+#label5{grid-area: label5;}
+
+#input1{grid-area: input1;}
+#input2{grid-area: input2;}
+#input3{grid-area: input3;}
+#input4{grid-area: input4;}
+#input5{grid-area: input5; height: 5em;}
+
+/*assigning the send button using an id selector, changing the font color to white, setting the width to be as wide as 30% of its container*/
+#submitcontact{grid-area: send; color: white; width: 30%;}
+
+/*styling for input elements on the contact page and log in page, changing the width, height, rounding their borders, changing the colour and thickness of their borders, changing the font colour within the input elements*/
+.form input, .loginform input{
+    width: 80%; 
+    height: 2em;
+    border-radius: 10px;
+    border: 3px solid rgba(16, 125, 122, 1);
+    color: black;}
+
+/*styling the log in form, making sure the elements will be in the center of each grid area*/
+.loginform{
+    margin: 1em;
+    grid-area: content;
+    background: #369975;
+    border-radius: 50px;
+    text-align: center;
+    display: grid;
+    grid-template-columns: 10% 80% 10%;
+    grid-template-rows: 20% 5% 5% 5% 15% 60%;
+    grid-template-areas: 
+    ". h1 ."
+    ". usernamelabel ."
+    ". username ."
+    ". passwordlabel ."
+    ". password ."
+    ". login .";
+    justify-items: center;
+}
+
+/*using id selectors, aligning the input labels to their corresponding grid areas previously defined above, making sure they are aligned at the bottom of each grid container, setting the width of the log in button to 40% width of its container changing the font colour of the log in button to white*/
+#usernamelabel{grid-area: usernamelabel;align-self: end;}
+#username{grid-area: username;}
+#passwordlabel{grid-area: passwordlabel;align-self: end;}
+#password{grid-area: password;}
+#login{grid-area: login; width: 40%;color: white;}
+
+/*hover effect for links within the main*/
+main a:hover{background-color: rgb(86, 221, 172);}
+/*hover effect for links within the nav*/
+nav a:hover{border-bottom: 5px solid rgb(20, 161, 157);}
+/*hover effect on the login button using Id selector*/
+#login:hover{background-color: rgb(86, 221, 172);}
